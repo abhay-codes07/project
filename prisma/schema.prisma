@@ -1,0 +1,184 @@
+// Buildemics Student Directory — data model.
+// Public reads always go through src/lib/db/public.ts (publicProfileWhere()).
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL") // pooled (Neon), sslmode=require
+  directUrl  = env("DIRECT_URL") // direct, for migrations
+  extensions = [vector, pg_trgm]
+}
+
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+enum ProfileStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  emailVerified DateTime?
+  name          String?
+  image         String?
+  role          Role      @default(STUDENT)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts Account[]
+  sessions Session[]
+  profile  Profile?
+  draft    ProfileDraft?
+  uploads  Upload[]
+}
+
+// ---- Auth.js adapter models ----
+
+model Account {
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, providerAccountId])
+}
+
+model Session {
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@id([identifier, token])
+}
+
+// ---- Directory ----
+
+model Profile {
+  id     String        @id @default(cuid())
+  userId String        @unique
+  user   User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug   String        @unique
+  status ProfileStatus @default(DRAFT)
+
+  // consent: off by default, timestamped for audit
+  directoryConsent Boolean   @default(false)
+  consentUpdatedAt DateTime?
+
+  // featured: admin-only
+  isBuildemicsResearcher Boolean   @default(false)
+  researcherSince        DateTime?
+  programmeName          String?
+
+  // card content (student-approved)
+  fullName  String
+  headline  String?
+  school    String?
+  grade     Int? // 6–12
+  location  String?
+  bio       String?
+  avatarUrl String?
+  skills    String[]
+  subjects  String[]
+  links     Json           @default("[]") // [{label, url}]
+  research  ResearchItem[]
+  projects  Project[]
+
+  hiddenFields String[] // e.g. ["school","grade","link:0"]
+
+  // Denormalised text of PUBLIC (non-hidden) fields, rebuilt on publish.
+  // Feeds keyword search (full-text + pg_trgm) and the embedding.
+  searchText String                       @default("")
+  embedding  Unsupported("vector(1536)")?
+
+  publishedAt DateTime?
+  updatedAt   DateTime       @updatedAt
+  createdAt   DateTime       @default(now())
+  slugHistory SlugRedirect[]
+
+  @@index([directoryConsent, status, isBuildemicsResearcher])
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  profileId   String
+  profile     Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  title       String
+  description String
+  url         String?
+  tags        String[]
+  order       Int      @default(0)
+
+  @@index([profileId])
+}
+
+model ResearchItem {
+  id        String  @id @default(cuid())
+  profileId String
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  title     String
+  summary   String
+  mentor    String?
+  year      Int?
+  url       String?
+  order     Int     @default(0)
+
+  @@index([profileId])
+}
+
+model ProfileDraft {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  data      Json // validated AI output + uncertainty flags
+  model     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Upload {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      String // RESUME | PROJECT_FILE
+  blobUrl   String
+  mimeType  String
+  sizeBytes Int
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model SlugRedirect {
+  oldSlug   String  @id
+  profileId String
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+}

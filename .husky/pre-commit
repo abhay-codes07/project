@@ -1,0 +1,9 @@
+# Block commits that contain secrets. Install gitleaks: https://github.com/gitleaks/gitleaks#installing
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --pre-commit --staged --redact --no-banner || {
+    echo "gitleaks found a possible secret in your staged changes. Commit blocked."
+    exit 1
+  }
+else
+  echo "gitleaks is not installed: secret scan skipped locally (CI still scans). Install it to enable this hook."
+fi

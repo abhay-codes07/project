@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/*
+ * Brand tokens. Purple is an ACCENT: spark only on buttons, links, focus rings
+ * and active chips; deep only on the hero band and footer. Pages sit on chalk.
+ */
+@theme {
+  --color-spark: #5c1fd0;
+  --color-deep: #2f1aa3;
+  --color-lilac: #ba8cee;
+  --color-ink: #252829;
+  --color-chalk: #f1f5f6;
+  --color-lavender: #f4f2ff;
+  --color-muted: #5b6164; /* ink at reduced emphasis; 6.3:1 on white */
+  --color-line: #e2e6ea;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale 14 / 16 / 20 / 28 / 40 */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-xl: 1.25rem;
+  --text-3xl: 1.75rem;
+  --text-5xl: 2.5rem;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-chalk);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-spark);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

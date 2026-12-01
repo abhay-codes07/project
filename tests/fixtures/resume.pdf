@@ -1,0 +1,41 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 833 >>
+stream
+BT /F1 11 Tf 72 740 Td (Priya Fixture) Tj ET
+BT /F1 11 Tf 72 724 Td (Grade 11, Example Valley School, Pune) Tj ET
+BT /F1 11 Tf 72 708 Td (Phone: +91 98765 43210   Email: priya@example.com) Tj ET
+BT /F1 11 Tf 72 692 Td (Address: 12 Example Road, Sector 4, Pune 411001) Tj ET
+BT /F1 11 Tf 72 676 Td (Skills: python3 programming, JS, data analysis, Machine learning) Tj ET
+BT /F1 11 Tf 72 660 Td (Project: Air Quality Monitor - built an Arduino sensor network across 5 classrooms) Tj ET
+BT /F1 11 Tf 72 644 Td (github.com/priya-fixture) Tj ET
+BT /F1 11 Tf 72 628 Td (Research: Effect of indoor plants on CO2 levels, mentored by Dr. Example, 2025) Tj ET
+BT /F1 11 Tf 72 612 Td (I enjoy science fairs and mentoring juniors in coding clubs at school.) Tj ET
+BT /F1 11 Tf 72 596 Td (Interests: Environmental Science, Computer Science) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001125 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1195
+%%EOF

@@ -1,0 +1,39 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 687 >>
+stream
+BT /F1 11 Tf 72 740 Td (INVOICE #4821) Tj ET
+BT /F1 11 Tf 72 724 Td (Bill to: Example Traders Pvt Ltd) Tj ET
+BT /F1 11 Tf 72 708 Td (Item: 40 x A4 paper reams   Qty 40   Rate 250   Amount 10000) Tj ET
+BT /F1 11 Tf 72 692 Td (Item: Printer toner         Qty 2    Rate 3000  Amount 6000) Tj ET
+BT /F1 11 Tf 72 676 Td (Subtotal 16000   GST 18%  2880   Total 18880) Tj ET
+BT /F1 11 Tf 72 660 Td (Payment due within 30 days of the invoice date. Thank you for your business.) Tj ET
+BT /F1 11 Tf 72 644 Td (Bank transfer details are listed on the reverse of this invoice document.) Tj ET
+BT /F1 11 Tf 72 628 Td (This invoice was generated electronically and does not require a signature.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000979 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1049
+%%EOF

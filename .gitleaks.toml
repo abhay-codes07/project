@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Placeholders in the example env file and generated test fixtures"
+paths = ['''\.env\.example$''', '''tests/fixtures/.*\.pdf$''']
