@@ -27,7 +27,7 @@
     "@ai-sdk/google": "^2.0.115",
     "@ai-sdk/openai": "^2.0.145",
     "@auth/prisma-adapter": "^2.11.3",
-    "@prisma/client": "^6.19.3",
+    "@prisma/client": "^7.10.1",
     "@upstash/ratelimit": "^2.2.4",
     "@upstash/redis": "^1.41.1",
     "@vercel/blob": "^2.9.0",
